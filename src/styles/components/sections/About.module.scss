@@ -1,0 +1,102 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.about {
+  @include section-spacing;
+  background: $color-bg-secondary;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.label {
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: $font-black;
+  margin-bottom: 1.5rem;
+}
+
+.divider {
+  width: 100px;
+  height: 3px;
+  background: $gradient-main;
+  margin: 2rem auto;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.8);
+  
+  p {
+    margin-bottom: 1.5rem;
+    
+    strong {
+      color: $color-white;
+      font-weight: $font-bold;
+    }
+  }
+}
+
+.visual {
+  position: relative;
+  height: 500px;
+  background: linear-gradient(135deg, rgba(246, 122, 125, 0.15), rgba(199, 254, 224, 0.15));
+  border-radius: $radius-md;
+  @include flex-center;
+  flex-direction: column;
+  overflow: hidden;
+  
+  @include mobile {
+    height: 300px;
+  }
+}
+
+.visualText {
+  font-size: 8rem;
+  font-weight: $font-black;
+  color: rgba(255, 255, 255, 0.08);
+  position: absolute;
+  
+  @include mobile {
+    font-size: 5rem;
+  }
+}
+
+.visualOverlay {
+  z-index: 1;
+  text-align: center;
+  
+  p {
+    font-size: 1.3rem;
+    font-weight: $font-bold;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    
+    @include mobile {
+      font-size: 1rem;
+    }
+  }
+}

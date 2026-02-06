@@ -1,0 +1,135 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(28, 26, 26, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all $transition-normal;
+  
+  &.scrolled {
+    padding: 1rem 4rem;
+    box-shadow: $shadow-md;
+  }
+  
+  @include mobile {
+    padding: 1rem 1.5rem;
+  }
+}
+
+.navDesktop {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  
+  @include tablet {
+    display: none;
+  }
+}
+
+.navLink {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+  font-weight: $font-regular;
+  letter-spacing: 0.05em;
+  transition: all $transition-normal;
+  cursor: pointer;
+  position: relative;
+  
+  &:hover {
+    color: $color-white;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $gradient-main;
+    transition: width $transition-normal;
+  }
+  
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+.menuToggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  
+  @include tablet {
+    display: block;
+  }
+}
+
+// Mobile Menu
+.mobileMenuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 1998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $transition-normal;
+  
+  &.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 85%;
+  max-width: 400px;
+  height: 100vh;
+  background: $color-carbon-black;
+  z-index: 1999;
+  transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  padding: 6rem 2rem 2rem;
+  overflow-y: auto;
+  
+  &.open {
+    right: 0;
+  }
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mobileNavLink {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: $font-light;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all $transition-normal;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  
+  &:hover {
+    padding-left: 1rem;
+    @include gradient-text;
+  }
+}
