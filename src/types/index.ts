@@ -22,7 +22,7 @@ export interface Service {
 export interface SocialNetwork {
   name: string;
   icon: any;
-  followers: string;
+  followers?: string;
   url: string;
   color: string;
 }

@@ -5,29 +5,27 @@ export const socialNetworks: SocialNetwork[] = [
   {
     name: 'Instagram',
     icon: Instagram,
-    followers: 'X.XK',
-    url: 'https://instagram.com/720vision',
+    followers: '2.2K',
+    url: 'https://instagram.com/medialavision',
     color: '#E4405F'
   },
   {
     name: 'Twitter',
     icon: Twitter,
-    followers: 'X.XK',
-    url: 'https://twitter.com/720vision',
+    followers: '6.3K',
+    url: 'https://twitter.com/medialavision',
     color: '#1DA1F2'
   },
   {
     name: 'LinkedIn',
     icon: Linkedin,
-    followers: 'X.XK',
-    url: 'https://linkedin.com/company/720vision',
+    url: 'https://linkedin.com/company/medialavision',
     color: '#0A66C2'
   },
   {
     name: 'YouTube',
     icon: Youtube,
-    followers: 'X.X?',
-    url: 'https://youtube.com/@720vision',
+    url: 'https://youtube.com/@medialavision',
     color: '#FF0000'
   }
 ];
