@@ -4,146 +4,151 @@
 .lavision {
   @include section-spacing;
   background: $color-bg-secondary;
+  position: relative;
+  overflow: hidden;
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 5rem;
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
 }
+
+// Left — brand display
+.left {}
 
 .label {
-  font-size: 0.9rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 1rem;
-}
-
-.title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: $font-black;
+  @include section-label;
   margin-bottom: 1.5rem;
 }
 
-.divider {
-  width: 100px;
-  height: 3px;
-  background: $gradient-main;
-  margin: 2rem auto;
-}
-
-.content {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 4rem;
-  max-width: 1400px;
-  margin: 0 auto;
-  
-  @include tablet {
-    grid-template-columns: 1fr;
-  }
-}
-
-.magazine {
-  background: $color-carbon-black;
-  border-radius: $radius-md;
-  padding: 3rem;
-  @include flex-center;
-  flex-direction: column;
-  min-height: 500px;
-  position: relative;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.05);
-}
-
-.magazineWaves {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 200px;
-  display: flex;
-  gap: 0;
-  opacity: 0.3;
-}
-
-.wave {
-  flex: 1;
-  border-radius: 50% 50% 0 0;
-  transform: scaleY(0.6);
-}
-
-.magazineTitle {
-  font-size: 5rem;
-  font-weight: $font-black;
-  text-align: center;
+.title {
+  @include display-font;
+  font-size: clamp(5rem, 10vw, 10rem);
+  line-height: 0.85;
   margin-bottom: 2rem;
-  z-index: 1;
+  letter-spacing: -0.01em;
   @include gradient-text;
-  
-  @include mobile {
-    font-size: 3rem;
-  }
 }
 
-.magazineDescription {
-  text-align: center;
+.tagline {
   font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 400px;
-  line-height: 1.6;
-  z-index: 1;
+  font-weight: $font-bold;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  line-height: 1.5;
+  max-width: 420px;
 }
 
-.social {
+.divider {
+  width: 50px;
+  height: 2px;
+  background: $gradient-main;
+  margin-bottom: 1.5rem;
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 420px;
+}
+
+// Right — social cards
+.right {}
+
+.socialHeader {
+  margin-bottom: 1.5rem;
+}
+
+.socialLabel {
+  @include section-label;
+}
+
+.socialGrid {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
-
-.socialTitle {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  font-weight: $font-bold;
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: $radius-md;
+  overflow: hidden;
 }
 
 .socialCard {
-  background: $color-carbon-black;
-  border-radius: 15px;
-  padding: 1.5rem;
-  border: 2px solid rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  transition: all $transition-normal;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background $transition-fast, padding-left $transition-fast;
   cursor: pointer;
-  text-decoration: none;
   color: inherit;
-  
+  text-decoration: none;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
   &:hover {
-    border-color: var(--social-color);
-    transform: translateX(10px);
+    background: rgba(255, 255, 255, 0.055);
+    padding-left: 2rem;
+
+    .socialIcon {
+      background: var(--social-color);
+      color: white;
+    }
+
+    .socialArrow {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
 .socialIcon {
-  width: 60px;
-  height: 60px;
-  border-radius: 12px;
-  background: var(--social-color);
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
   @include flex-center;
-  color: white;
+  color: var(--social-color);
   flex-shrink: 0;
+  transition: background $transition-fast, color $transition-fast;
 }
 
 .socialInfo {
-  h4 {
-    font-size: 1.2rem;
-    margin-bottom: 0.3rem;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.socialName {
+  font-size: 0.95rem;
+  font-weight: $font-bold;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .followers {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.03em;
+}
+
+.socialArrow {
+  font-size: 1.1rem;
+  color: var(--social-color);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity $transition-fast, transform $transition-fast;
 }

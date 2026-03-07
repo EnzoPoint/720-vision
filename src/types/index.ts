@@ -1,4 +1,5 @@
-// Types pour les Pôles
+import type { LucideIcon } from 'lucide-react';
+
 export interface Pole {
   id: string;
   name: string;
@@ -8,31 +9,21 @@ export interface Pole {
   image?: string;
 }
 
-// Types pour les Services
 export interface Service {
   id: number;
-  icon: any;
+  icon: LucideIcon;
   title: string;
   description: string;
   featured: boolean;
   color: string;
 }
 
-// Types pour les Réseaux Sociaux
 export interface SocialNetwork {
   name: string;
-  icon: any;
+  icon: LucideIcon;
   followers?: string;
   url: string;
   color: string;
-}
-
-// Types pour les Props de composants
-export interface ButtonProps {
-  children: React.ReactNode;
-  variant?: 'primary' | 'secondary';
-  onClick?: () => void;
-  className?: string;
 }
 
 export interface SectionHeaderProps {

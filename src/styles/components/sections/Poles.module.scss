@@ -3,114 +3,156 @@
 
 .poles {
   @include section-spacing;
+  background: $color-carbon-black;
 }
 
 .header {
-  text-align: center;
-  margin-bottom: 5rem;
+  max-width: 1400px;
+  margin: 0 auto 4rem;
 }
 
 .label {
-  font-size: 0.9rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  @include section-label;
   margin-bottom: 1rem;
 }
 
 .title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: $font-bold;
-  margin-bottom: 1.5rem;
-}
-
-.divider {
-  width: 100px;
-  height: 3px;
-  background: $gradient-main;
-  margin: 2rem auto;
+  @include display-font;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
 }
 
 .description {
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.7);
-  max-width: 700px;
-  margin: 0 auto;
-  line-height: 1.8;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 560px;
+  line-height: 1.7;
 }
 
+// Grid
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  gap: 1.5px;
   max-width: 1400px;
   margin: 0 auto;
-  
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-md;
+  overflow: hidden;
+
   @include tablet {
     grid-template-columns: 1fr;
+    gap: 1.5px;
   }
 }
 
+// Card
 .card {
   background: $color-bg-secondary;
-  border-radius: $radius-md;
-  padding: 3rem 2rem;
-  border: 2px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.4s;
-  cursor: pointer;
+  padding: 3rem 2.5rem 3.5rem;
   position: relative;
   overflow: hidden;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: var(--pole-color);
-    transform: scaleX(0);
-    transition: transform 0.4s;
-  }
-  
+  transition: background $transition-normal;
+  cursor: default;
+
   &:hover {
-    transform: translateY(-10px);
-    border-color: var(--pole-color);
-    box-shadow: $shadow-lg;
-    
-    &::before {
-      transform: scaleX(1);
+    background: $color-bg-tertiary;
+
+    .cardNumber {
+      opacity: 0.07;
+    }
+
+    .colorBar {
+      transform: scaleY(1);
+    }
+
+    .name {
+      color: var(--pole-color);
     }
   }
+}
+
+// Big background number
+.cardNumber {
+  @include display-font;
+  font-size: clamp(7rem, 12vw, 12rem);
+  color: rgba(255, 255, 255, 0.035);
+  position: absolute;
+  top: -1rem;
+  right: 1rem;
+  line-height: 1;
+  transition: opacity $transition-normal;
+  user-select: none;
+  pointer-events: none;
+}
+
+// Color accent bar (top edge)
+.colorBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--pole-color);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform $transition-normal;
+}
+
+.cardInner {
+  position: relative;
+  z-index: 1;
 }
 
 .name {
-  font-size: 2rem;
-  font-weight: $font-bold;
-  margin-bottom: 1.5rem;
-  color: var(--pole-color);
+  @include display-font;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1rem;
+  transition: color $transition-normal;
+  letter-spacing: 0.02em;
 }
 
 .cardDescription {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55);
   margin-bottom: 2rem;
 }
 
+// Services list
 .services {
   list-style: none;
-  
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
   li {
-    padding: 0.8rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.6);
-    transition: all $transition-normal;
-    
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.55);
+    transition: color $transition-fast, gap $transition-fast;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
     &:hover {
       color: var(--pole-color);
-      padding-left: 1rem;
+      gap: 1rem;
     }
   }
+}
+
+.arrow {
+  color: var(--pole-color);
+  font-size: 0.8rem;
+  transition: transform $transition-fast;
+  flex-shrink: 0;
 }

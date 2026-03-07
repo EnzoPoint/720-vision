@@ -3,26 +3,34 @@
 
 .footer {
   background: $color-carbon-black;
-  padding: 4rem 4rem 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  
+  padding: 0 4rem 2.5rem;
+  position: relative;
+
   @include mobile {
-    padding: 3rem 1.5rem 2rem;
+    padding: 0 1.5rem 2rem;
   }
 }
 
-.content {
-  max-width: 1600px;
-  margin: 0 auto;
+.topBar {
+  width: 100%;
+  height: 1px;
+  background: $gradient-main;
+  margin-bottom: 3.5rem;
+  opacity: 0.6;
+}
+
+.inner {
+  max-width: 1400px;
+  margin: 0 auto 3rem;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 4rem;
-  margin-bottom: 3rem;
-  
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+
   @include tablet {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
   }
-  
+
   @include mobile {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -32,49 +40,88 @@
 .brand {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
-.description {
-  font-size: 0.95rem;
+.tagline {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.4);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.6);
+  max-width: 240px;
 }
 
-.section {
-  h3 {
-    font-size: 1.1rem;
-    font-weight: $font-bold;
-    margin-bottom: 1.5rem;
-    color: $color-jasmine;
-  }
-}
-
-.links {
-  list-style: none;
+.nav {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  
-  a {
-    color: rgba(255, 255, 255, 0.6);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: all $transition-normal;
-    display: inline-block;
-    cursor: pointer;
-    
-    &:hover {
-      color: $color-light-coral;
-      padding-left: 0.5rem;
-    }
+  gap: 0.7rem;
+}
+
+.navLink {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: color $transition-fast, padding-left $transition-fast;
+  text-align: left;
+  font-weight: $font-regular;
+  display: inline-block;
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.9);
+    padding-left: 0.4rem;
   }
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.email {
+  font-size: 0.88rem;
+  color: $color-jasmine;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-light-coral;
+  }
+}
+
+.location {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.05em;
 }
 
 .bottom {
-  text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 0.85rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  span {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.05em;
+  }
+}
+
+.legal {
+  display: flex;
+  gap: 1.5rem;
+
+  a {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.3);
+    transition: color $transition-fast;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
 }
